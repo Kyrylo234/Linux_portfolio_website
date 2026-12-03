@@ -8,7 +8,7 @@ const Leaderboard = ({ score: parentScore }) => {
 
   const usernameRef = useRef(null);
 
-  const API_URL = 'https://api.kyrylo.uk/scores';
+  const API_URL = '/scores';
 
   useEffect(() => {
     if (!submitted) usernameRef.current?.focus();

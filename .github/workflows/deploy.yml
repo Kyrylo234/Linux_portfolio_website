@@ -1,4 +1,4 @@
-name: Deploy React App to Pi4
+name: Deploy Portfolio to Pi4
 on:
   push:
     branches:
@@ -78,5 +78,6 @@ jobs:
             --name portfolio \
             --restart unless-stopped \
             -p 3001:80 \
+            --mount source=portfolio-data,target=/data \
             ghcr.io/$OWNER_LC/portfolio:latest
           EOF
