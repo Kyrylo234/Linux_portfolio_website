@@ -39,7 +39,7 @@ function AboutMe() {
   };
 
   return (
-    <div className="fiftyPix">
+    <div className="fiftyPix AboutMeContent">
 
       {/* Header */}
       <div style={sectionStyle}>
@@ -47,7 +47,7 @@ function AboutMe() {
           <ProfilePic src={Pic} />
           <div style={{alignItems: "center", gap: "16px", display: "flex", flexDirection: "column"}}>
             <h2 style={{ margin: "0 0 4px" }}>👋 Hi, I'm Kyrylo</h2>
-            <p style={{ margin: "0 0 8px", color: "#eee", fontSize: "0.9rem", fontWeight: "bold" }}>
+            <p className="AboutMeIntro">
               MSc Computer Science @ St Andrews | Founder of{' '}
               <a href="https://powerbander.tech/"><img className="AboutMeBrand" src={PowerBander} alt="PowerBander" /></a>
             </p>

@@ -601,17 +601,33 @@ code {
   color: inherit;
 }
 
+.AboutMeContent {
+  container-type: inline-size;
+  margin-inline: min(8%, 3.125rem);
+}
+
+.AboutMeIntro,
 .AboutMeHighlights {
-  margin: 0;
-  padding-inline-start: 1.1rem;
   color: #eee;
-  font-size: 0.9rem;
+  font-size: clamp(1rem, 3.7cqi, 1.2rem);
   line-height: 1.6;
-  text-align: left;
+  text-align: center;
+}
+
+.AboutMeIntro {
+  margin: 0 0 8px;
+  font-weight: bold;
+}
+
+.AboutMeHighlights {
+  max-width: 58ch;
+  margin: 0 auto;
+  padding: 0;
+  list-style-position: inside;
 }
 
 .AboutMeHighlights li + li {
-  margin-top: 0.4rem;
+  margin-top: 0.65rem;
 }
 
 .ProjectCard p {
