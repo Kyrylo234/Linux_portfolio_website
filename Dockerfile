@@ -1,10 +1,10 @@
 FROM node:24-slim AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN mkdir -p public
 RUN npm ci
 COPY . .
 RUN npm run build
+RUN npm prune --omit=dev
 
 FROM node:24-slim
 WORKDIR /app

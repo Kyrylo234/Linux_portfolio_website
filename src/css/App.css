@@ -114,6 +114,7 @@ body{
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  font-size: 0;
 }
 
 .DesktopWallpaperAnimation > div {
@@ -676,4 +677,24 @@ code {
 
 .ProjectMedia .CarouselButton {
   border-radius: 0;
+}
+
+.CVPreview {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.CVPreview .react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.CVPreview .react-pdf__Page {
+  margin-bottom: 1rem;
+}
+
+.CVPreview a {
+  color: inherit;
 }
