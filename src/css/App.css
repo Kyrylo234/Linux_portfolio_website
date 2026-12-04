@@ -99,6 +99,7 @@ body{
 }
 
 .App {
+  isolation: isolate;
   width: 100%;
   max-width: 100%;      /* prevent children from being wider */
   height: 100vh;
@@ -106,6 +107,18 @@ body{
   overflow-y: hidden;     /* allow vertical scroll */
   position: relative;   /* for absolutely positioned children */
   box-sizing: border-box;
+}
+
+.DesktopWallpaperAnimation {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.DesktopWallpaperAnimation > div {
+  width: 100%;
+  height: 100%;
 }
 
 /* Make sure children don’t escape */
@@ -452,4 +465,215 @@ code {
   display: block;
   cursor: pointer;
   transition: transform 0.25s ease-in-out, filter 0.25s ease-in-out;
+}
+
+.ProjectNavigation {
+  overflow-y: auto;
+}
+
+.ProjectNavigation button {
+  box-sizing: content-box;
+  width: calc(100% - 2px);
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ProjectNavigation h5 {
+  margin: 0 0.25rem;
+}
+
+.ProjectDetails {
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.ProjectGroup {
+  box-sizing: border-box;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 5%, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.ProjectGroupHeader {
+  margin-bottom: 1rem;
+}
+
+.ProjectGroupHeader h2 {
+  margin: 0;
+}
+
+.ProjectGroupHeader p {
+  margin: 0.5rem auto;
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.ProjectWordmark {
+  width: min(100%, 10rem);
+  height: auto;
+  vertical-align: middle;
+}
+
+.ProjectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1px;
+  border: 1px solid #7775;
+  background: #7775;
+  margin-bottom: 1rem;
+}
+
+.ProjectGrid .ProjectCard {
+  min-width: 0;
+  padding: 0.85rem;
+  background: rgb(46, 13, 35);
+}
+
+.ProjectsPhone .ProjectGrid .ProjectCard {
+  background: #2c2d30;
+}
+
+.ProjectCard h3 {
+  margin: 0 0 0.4rem;
+}
+
+.ProjectMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.ProjectMetrics div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.ProjectMetrics dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.ProjectImplementation {
+  text-align: left;
+  border-top: 1px solid #7775;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+.ProjectImplementation summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.ProjectImplementation dt {
+  font-weight: bold;
+}
+
+.ProjectImplementation dd {
+  margin: 0.25rem 0 0.75rem;
+  line-height: 1.5;
+}
+
+.AboutMeBrand {
+  width: auto;
+  height: 0.85rem;
+  vertical-align: middle;
+}
+
+.AboutMeProfileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
+
+.AboutMeProfileLinks a,
+.AboutMeHighlights a {
+  color: inherit;
+}
+
+.AboutMeHighlights {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  color: #eee;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.AboutMeHighlights li + li {
+  margin-top: 0.4rem;
+}
+
+.ProjectCard p {
+  margin: 0.75rem 0;
+  color: #eee;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.ProjectTechnologies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ProjectTechnologies img {
+  display: block;
+  width: auto;
+  height: 24px;
+}
+
+.ProjectLink {
+  color: inherit;
+}
+
+.ProjectMedia {
+  margin: 1rem 0 0;
+}
+
+.ProjectImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+.ProjectMedia figcaption {
+  margin-top: 0.45rem;
+  color: #eee;
+  font-size: 0.875rem;
+}
+
+.ProjectsPhone {
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100dvh;
+  padding: 2.75rem 0 5rem;
+}
+
+.ProjectsPhone h1 {
+  margin: 0;
+}
+
+.CarouselButton {
+  border-radius: 50%;
+}
+
+.ProjectMedia .CarouselButton {
+  border-radius: 0;
 }

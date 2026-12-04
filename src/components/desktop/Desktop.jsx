@@ -1,7 +1,7 @@
 import Application from '../../Application.jsx'
 import TopBar from '../../TopBar.jsx';
 import TaskBar from '../../TaskBar.jsx';
-import React, {useEffect, useState } from 'react';
+import React, {useCallback, useEffect, useState } from 'react';
 import { fitWindowToViewport } from './windowBounds';
 import AboutMeDesktopApplication from './Applications/AboutMeDesktopApplication.jsx';
 import ProjectsDesktopApplication from './Applications/ProjectsDesktopApplication.jsx';
@@ -12,7 +12,38 @@ import cvImage from '../../assets/appIcons/cv.svg'
 import RunningTetrisApplication from './Applications/FallingBlocksDesktopApplication.jsx';
 import Game from '../../assets/appIcons/game.svg'
 
+import Particles from 'react-tsparticles';
+import { loadFull } from 'tsparticles';
+
+const wallpaperParticles = {
+  fullScreen: { enable: false },
+  background: { color: "transparent" },
+  particles: {
+    number: { value: 200 },
+    color: { value: "#98119bff" },
+    shape: { type: "circle" },
+    opacity: { value: 0.8, random: { enable: true, minimumValue: 0.4 } },
+    size: { value: 4, random: { enable: true, minimumValue: 2 } },
+    move: {
+      direction: "bottom",
+      enable: true,
+      speed: 2,
+      outModes: { default: "out" },
+    },
+  },
+  interactivity: {
+    events: {
+      onHover: { enable: false },
+      onClick: { enable: false },
+    },
+  },
+};
+
 function Desktop() { 
+  const initParticles = useCallback(async (engine) => {
+    await loadFull(engine);
+  }, []);
+
   const [windows, setWindows] = useState(() => [
     { id: "aboutMe", 
       title: "About Me", 
@@ -38,7 +69,6 @@ function Desktop() {
       height: 500,
       left: 700,
       top: 100, 
-      content: "1",
       order: 2},
     { id: "cv", 
       title: "CV", 
@@ -116,6 +146,9 @@ function Desktop() {
 
   return (
     <div className='App'>
+      <div className="DesktopWallpaperAnimation" aria-hidden="true">
+        <Particles options={wallpaperParticles} init={initParticles} />
+      </div>
       <TaskBar windows={windows} toggleVisibility={toggleVisibility}/>
       <TopBar/>
       <Application toggleVisibility={toggleVisibility} />

@@ -2,6 +2,7 @@ import ProfilePic from "../../../ProfilePic"
 import Pic from '../../../assets/ProfilePic.webp'
 import LinkedIn from '../../../assets/appIcons/linkedIn.svg';
 import GitHub from '../../../assets/appIcons/github.svg';
+import PowerBander from '../../../assets/images/TougeChime/powerbander.svg';
 import RandomColorDivOnlyText from "../../../RandomColorDivOnlyText"
 
 function AboutMe() {
@@ -47,8 +48,13 @@ function AboutMe() {
           <div style={{alignItems: "center", gap: "16px", display: "flex", flexDirection: "column"}}>
             <h2 style={{ margin: "0 0 4px" }}>👋 Hi, I'm Kyrylo</h2>
             <p style={{ margin: "0 0 8px", color: "#eee", fontSize: "0.9rem", fontWeight: "bold" }}>
-              MSc Computer Science @ St Andrews | Founder
+              MSc Computer Science @ St Andrews | Founder of{' '}
+              <a href="https://powerbander.tech/"><img className="AboutMeBrand" src={PowerBander} alt="PowerBander" /></a>
             </p>
+            <div className="AboutMeProfileLinks">
+              <a href="/">Website Portfolio</a>
+              <a href="https://www.linkedin.com/in/kyryloposty/">LinkedIn</a>
+            </div>
           </div>
         </div>
       </div>
@@ -56,9 +62,12 @@ function AboutMe() {
       {/* About */}
       <div style={sectionStyle}>
         <h4 style={{ textAlign: "center", margin: "0 0 6px" }}>🧑‍🔧 About Me</h4>
-        <p style={{ margin: "0 0 4px", fontSize: "0.9rem", color: "#eee", lineHeight: "1.6", textAlign: "left" }}>
-          Master's student at the University of St Andrews focusing on Artificial Intelligence & Software Product Management, with a strong interest in the intersection of embedded systems and machine learning.
-        </p>
+        <ul className="AboutMeHighlights">
+          <li>Focusing on <strong>Low-Latency Systems</strong>, <strong>Artificial Intelligence</strong>, and <strong>Data Processing</strong>.</li>
+          <li>Founded <a href="https://powerbander.tech/">PowerBander</a>, an automotive hardware brand spanning embedded systems, mobile software, and 3D e-commerce.</li>
+          <li>Grew PowerBander to <strong>300+ Batch 1 email sign-ups</strong>, <strong>1k+ Instagram followers</strong>, and <strong>1.5M+ organic views</strong> across platforms.</li>
+          <li>Building <a href="https://keyevus.vercel.app">Keyevus</a>, an interactive global news intelligence platform with AI-assisted analysis and automated media production.</li>
+        </ul>
       </div>
 
       {/* Skills */}

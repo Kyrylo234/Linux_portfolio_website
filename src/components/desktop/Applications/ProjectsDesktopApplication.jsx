@@ -1,129 +1,56 @@
-import DraggableApplication from "../../../DraggableApplication";
-import ApplicationTopBar from "../../../ApplicationTopBar";
-import React, { useRef} from "react";
-import ThreeJSProject from "../../shared/Projects/ThreeJSProject.jsx";
-import LinuxPortfolioWesbiteProject from "../../shared/Projects/LinuxPortfolioWesbiteProject.jsx";
-import ImageToSTL from "../../shared/Projects/ImageToSTLProject.jsx";
-import CSPPTProject from "../../shared/Projects/CSPPTProject.jsx";
-import PowerbanderApp from "../../shared/Projects/PowerbanderApp.jsx";
-import TougeChime from "../../shared/Projects/TougeChime.jsx";
-import RPERProject from "../../shared/Projects/RPERProject.jsx";
+import { useRef } from 'react';
+import ApplicationTopBar from '../../../ApplicationTopBar';
+import DraggableApplication from '../../../DraggableApplication';
+import ProjectGroup from '../../shared/Projects/ProjectGroup';
+import projectGroups from '../../shared/Projects/catalog';
 
-function ProjectsDesktopApplication({ appWindow, setWindows, onClose, onToggleVisibility, onFocus}) {
-    const appContainerRef = useRef(null);
-  
-    // forward fullscreen requests to parent
-    const handleFullScreen = () => {
-        if (document.fullscreenElement) {
-        document.exitFullscreen();
-        } else {
-        appContainerRef.current?.requestFullscreen?.();
-        }
-    };
+function ProjectsDesktopApplication({ appWindow, setWindows, onClose, onToggleVisibility, onFocus }) {
+  const appContainerRef = useRef(null);
+  const selectedGroup = projectGroups.find((group) => group.id === appWindow.content) ?? projectGroups[0];
 
-    const getContent = () => {
-    switch (appWindow.content) {
-        case "2":
-            return <ThreeJSProject/>;
-        case "3":
-            return <PowerbanderApp/>;
-        case "4":
-            return <LinuxPortfolioWesbiteProject/>;
-        case "5":
-            return <ImageToSTL/>;
-        case "6":
-            return <CSPPTProject/>;
-        case "1":
-            return <TougeChime/>;
-        case "7":
-            return <RPERProject/>;
-      default:
-        return null;
+  function handleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      appContainerRef.current?.requestFullscreen?.();
     }
-  };
+  }
 
-    const handleClick = (page) => {
-        setWindows((prev) =>
-            prev.map((w) =>
-                w.id === appWindow.id
-                ? { ...w, content: page }
-                : w
-            )
-        );
-    };
-
-
+  function selectGroup(id) {
+    setWindows((windows) => windows.map((window) =>
+      window.id === appWindow.id ? { ...window, content: id } : window
+    ));
+  }
 
   return (
     <div className="RunningApplicationWrapper" style={{ zIndex: appWindow.order, ...appWindow.style }} onMouseDown={onFocus}>
-            <DraggableApplication
-                window={appWindow}
-                setWindows={setWindows}
-                ref={appContainerRef}
-            >
-            <ApplicationTopBar
-                toggleVisibility={() => onToggleVisibility?.(appWindow.id)}
-                close={() => onClose?.(appWindow.id)}
-                setFullScreen={handleFullScreen}
-                title={appWindow.title}
-            />
-            <div className="RunningApplication">
-            <div className="applicationOptions">
-                <div
-                className={`ApplicationOptionsOption ${appWindow.content === "1" ? "active" : ""}`}
-                onClick={() => handleClick("1")}
-                >
-                <h5>Touge Chime★</h5>
-                </div>
-                <div
-                className={`ApplicationOptionsOption ${appWindow.content === "2" ? "active" : ""}`}
-                onClick={() => handleClick("2")}
-                >
-                <h5>3D Store★</h5>
-                </div>
-                <div
-                className={`ApplicationOptionsOption ${appWindow.content === "3" ? "active" : ""}`}
-                onClick={() => handleClick("3")}
-                >
-                <h5>Powerbander App★</h5>
-                </div>
-                <div
-                className={`ApplicationOptionsOption ${appWindow.content === "4" ? "active" : ""}`}
-                onClick={() => handleClick("4")}
-                >
-                <h5>Portfolio Website</h5>
-                </div>
-                <div
-                className={`ApplicationOptionsOption ${appWindow.content === "5" ? "active" : ""}`}
-                onClick={() => handleClick("5")}
-                >
-                <h5>Image-To-STL Converter</h5>
-                </div>
-                <div
-                className={`ApplicationOptionsOption ${appWindow.content === "7" ? "active" : ""}`}
-                onClick={() => handleClick("7")}
-                >
-                <h5>RPER Website</h5>
-                </div>
-                <div
-                className={`ApplicationOptionsOption ${appWindow.content === "6" ? "active" : ""}`}
-                onClick={() => handleClick("6")}
-                >
-                <h5>CSPPT</h5>
-                </div>
-            </div>
-            <div
-                className="Contents"
-                style={{
-                overflow: "scroll",
-                scrollbarWidth: "none", // Firefox
-                msOverflowStyle: "none", // IE/Edge
-                }}
-            >
-                {getContent()}
-            </div>
-            </div>
-        </DraggableApplication>
+      <DraggableApplication window={appWindow} setWindows={setWindows} ref={appContainerRef}>
+        <ApplicationTopBar
+          toggleVisibility={onToggleVisibility}
+          close={onClose}
+          setFullScreen={handleFullscreen}
+          title={appWindow.title}
+        />
+        <div className="RunningApplication">
+          <nav className="applicationOptions ProjectNavigation" aria-label="Projects">
+            {projectGroups.map((group) => (
+              <button
+                key={group.id}
+                className={`ApplicationOptionsOption${selectedGroup.id === group.id ? " active" : ""}`}
+                type="button"
+                data-no-drag
+                aria-pressed={selectedGroup.id === group.id}
+                onClick={() => selectGroup(group.id)}
+              >
+                <h5>{group.title}</h5>
+              </button>
+            ))}
+          </nav>
+          <div className="Contents ProjectDetails" key={selectedGroup.id}>
+            <ProjectGroup group={selectedGroup} />
+          </div>
+        </div>
+      </DraggableApplication>
     </div>
   );
 }

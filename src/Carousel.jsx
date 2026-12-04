@@ -1,6 +1,6 @@
 import { useRef, useCallback} from "react";
 
-export default function Carousel({ images, imgStyle, imgAlt }) {
+export default function Carousel({ images, imgStyle, imgAlt, imageClassName }) {
   const containerRef = useRef(null);
   const indexRef = useRef(0);
   const hasMultiple = images.length > 1;
@@ -48,7 +48,13 @@ export default function Carousel({ images, imgStyle, imgAlt }) {
               overflow: "hidden",
             }}
           >
-            <img src={src} alt={imgAlt || ""} style={imgStyle} />
+            <img
+              src={src}
+              alt={(Array.isArray(imgAlt) ? imgAlt[i] : imgAlt) || ""}
+              className={imageClassName}
+              style={imgStyle}
+              loading="lazy"
+            />
           </div>
         ))}
       </div>
@@ -56,6 +62,9 @@ export default function Carousel({ images, imgStyle, imgAlt }) {
       {hasMultiple && (
         <>
           <button
+            type="button"
+            data-no-drag
+            className="CarouselButton"
             onClick={goPrev}
             aria-label="Previous image"
             style={{
@@ -66,7 +75,6 @@ export default function Carousel({ images, imgStyle, imgAlt }) {
               background: "rgba(0,0,0,0.5)",
               color: "#fff",
               border: "none",
-              borderRadius: "50%",
               width: 36,
               height: 36,
               cursor: "pointer",
@@ -78,6 +86,9 @@ export default function Carousel({ images, imgStyle, imgAlt }) {
           </button>
 
           <button
+            type="button"
+            data-no-drag
+            className="CarouselButton"
             onClick={goNext}
             aria-label="Next image"
             style={{
@@ -88,7 +99,6 @@ export default function Carousel({ images, imgStyle, imgAlt }) {
               background: "rgba(0,0,0,0.5)",
               color: "#fff",
               border: "none",
-              borderRadius: "50%",
               width: 36,
               height: 36,
               cursor: "pointer",
