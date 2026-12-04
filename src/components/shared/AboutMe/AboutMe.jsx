@@ -54,6 +54,7 @@ function AboutMe() {
             <div className="AboutMeProfileLinks">
               <a href="/">Website Portfolio</a>
               <a href="https://www.linkedin.com/in/kyryloposty/">LinkedIn</a>
+              <a href="/assets/Kyrylo_Postupalenko_CV.pdf" download>Download CV</a>
             </div>
           </div>
         </div>
