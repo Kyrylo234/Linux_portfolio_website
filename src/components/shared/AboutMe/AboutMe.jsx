@@ -4,6 +4,7 @@ import LinkedIn from '../../../assets/appIcons/linkedIn.svg';
 import GitHub from '../../../assets/appIcons/github.svg';
 import PowerBander from '../../../assets/images/TougeChime/powerbander.svg';
 import RandomColorDivOnlyText from "../../../RandomColorDivOnlyText"
+import HeroSummary from '../HeroSummary.jsx';
 
 function AboutMe() {
   function copyFunction() {
@@ -40,7 +41,7 @@ function AboutMe() {
 
   return (
     <div className="fiftyPix AboutMeContent">
-
+      <HeroSummary />
       {/* Header */}
       <div style={sectionStyle}>
         <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap", flexDirection: "column" }}>
